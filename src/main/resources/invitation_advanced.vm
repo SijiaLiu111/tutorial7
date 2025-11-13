@@ -1,0 +1,36 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Party Invitations</title>
+    <style>
+        .invitation-card { margin: 25px auto; padding: 15px; width: 600px; border: 2px solid #333; border-radius: 8px; }
+        .recipient-info { line-height: 1.6; margin-bottom: 15px; }
+        .greeting { margin: 10px 0; }
+        .content { line-height: 1.8; margin: 15px 0; }
+        .signature { margin-top: 20px; font-style: italic; }
+    </style>
+</head>
+<body>
+#foreach ($person in $persons)
+    <div class="invitation-card">
+        <div class="recipient-info">
+            <p>To:<br/>
+            #if ($person.gender && $person.gender == $genderEnum.FEMALE)
+                Ms. $person.firstName $person.name<br/>
+            #else
+                Mr. $person.firstName $person.name<br/>
+            #end
+            $person.address.number $person.address.street<br/>
+            $person.address.town</p>
+        </div>
+
+        <p class="greeting">Dear $person.firstName,</p>
+        <div class="content">
+            <p>I hope this message finds you well! I would like to sincerely invite you to a party this Saturday, starting at 8PM at my place.</p>
+            <p>It would be great to have you here—we can chat, share snacks, and enjoy a relaxing evening together.</p>
+        </div>
+        <p class="signature">Cheers,<br/>me</p>
+    </div>
+#end
+</body>
+</html>
